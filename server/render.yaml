@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: pulsedeck-server
+    runtime: docker
+    plan: free
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      # PORT is provided by Render automatically; config.ts reads it.
+      - key: CORS_ORIGIN
+        sync: false   # set to your Vercel URL
+      - key: MONGODB_URI
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: ALERT_EMAIL
+        sync: false
+      - key: FAILURE_THRESHOLD
+        value: 2
+      - key: INTERNAL_CRON
+        value: "true"
+      # Email (Gmail App Password)
+      - key: GOOGLE_USER_EMAIL
+        sync: false
+      - key: GOOGLE_APP_PASSWORD
+        sync: false
